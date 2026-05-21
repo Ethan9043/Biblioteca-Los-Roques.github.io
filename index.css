@@ -1,0 +1,335 @@
+/* ============================================================
+   BIBLIOTECA LOS ROQUES — Login
+   ============================================================ */
+
+:root {
+  --cream:     #f5f0e8;
+  --parchment: #ede5d0;
+  --ink:       #1a1208;
+  --mahogany:  #6b2d0e;
+  --rust:      #c04b1a;
+  --gold:      #c9922a;
+  --warm-gray: #8a7f72;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Crimson Pro', 'Times New Roman', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  display: flex;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.hidden { display: none !important; }
+
+/* ============================================================
+   PANEL IZQUIERDO
+   ============================================================ */
+.side-panel {
+  position: relative;
+  width: 420px;
+  flex-shrink: 0;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 2.8rem 3rem;
+}
+
+.side-panel__noise {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 80% 40%, #3d1a08 0%, transparent 65%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, #0d0a06 0%, transparent 70%);
+  z-index: 0;
+}
+
+.side-panel::after {
+  content: '';
+  position: absolute;
+  right: -40px; top: 0; bottom: 0;
+  width: 30%;
+  background: linear-gradient(160deg, #2a1005 0%, #180c04 100%);
+  transform: skewX(-4deg);
+  transform-origin: top right;
+  z-index: 0;
+}
+
+.side-panel__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  flex: 1;
+}
+
+.logo { display: flex; align-items: center; gap: .5rem; }
+.logo-icon { font-size: 1.3rem; color: var(--gold); }
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--cream);
+  letter-spacing: .02em;
+}
+
+.quote { margin-top: auto; }
+.quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--cream);
+  line-height: 1.5;
+  margin-bottom: .8rem;
+}
+.quote cite {
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* Libros decorativos */
+.side-books {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding-bottom: 10px;
+  margin-top: 2rem;
+}
+.book { border-radius: 2px 4px 4px 2px; }
+.b1 { width: 24px; height: 100px; background: linear-gradient(180deg, #c04b1a, #8b3210); }
+.b2 { width: 18px; height: 80px;  background: linear-gradient(180deg, #4a6741, #2f4228); }
+.b3 { width: 28px; height: 115px; background: linear-gradient(180deg, #c9922a, #956b1a); }
+.b4 { width: 16px; height: 70px;  background: linear-gradient(180deg, #6b2d0e, #45200a); }
+.b5 { width: 22px; height: 95px;  background: linear-gradient(180deg, #f5f0e8, #c8bfaa); }
+.shelf {
+  position: absolute;
+  bottom: 0; left: -6px; right: -6px;
+  height: 8px;
+  background: linear-gradient(180deg, #c9922a, #956b1a);
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(149,107,26,.4);
+}
+
+.side-panel__year {
+  position: relative;
+  z-index: 1;
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,.3);
+}
+
+/* ============================================================
+   PANEL DERECHO
+   ============================================================ */
+.login-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  background: var(--cream);
+  position: relative;
+}
+
+/* ---- TABS ---- */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.2rem;
+  border-bottom: 2px solid rgba(26,18,8,.12);
+  width: 100%;
+  max-width: 420px;
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  padding: .7rem 1rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color .2s, border-color .2s;
+}
+
+.tab.active {
+  color: var(--mahogany);
+  border-bottom-color: var(--mahogany);
+}
+
+.tab:hover:not(.active) { color: var(--ink); }
+
+/* ---- CAJAS ---- */
+.login-box {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-label {
+  font-size: .82rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1rem;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: .8rem;
+}
+.login-title em { font-style: italic; color: var(--mahogany); }
+
+.login-sub {
+  font-size: 1rem;
+  color: var(--warm-gray);
+  margin-bottom: 1.8rem;
+}
+
+/* ---- FORMULARIO ---- */
+.form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.field { display: flex; flex-direction: column; gap: .4rem; }
+
+.field label {
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.field input {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--parchment);
+  border: 1px solid rgba(26,18,8,.15);
+  border-radius: 3px;
+  padding: .85rem 1.1rem;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input::placeholder { color: rgba(26,18,8,.3); }
+.field input:focus {
+  border-color: var(--mahogany);
+  box-shadow: 0 0 0 3px rgba(107,45,14,.1);
+}
+
+.forgot {
+  align-self: flex-end;
+  font-size: .88rem;
+  color: var(--warm-gray);
+  text-decoration: none;
+  margin-top: .3rem;
+  transition: color .2s;
+}
+.forgot:hover { color: var(--rust); }
+
+.btn-submit {
+  margin-top: .4rem;
+  background: var(--mahogany);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 1rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(107,45,14,.3);
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-submit:hover {
+  background: var(--rust);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(107,45,14,.4);
+}
+.btn-submit:active { transform: translateY(0); }
+
+.register {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: .98rem;
+  color: var(--warm-gray);
+}
+.register a {
+  color: var(--mahogany);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s;
+}
+.register a:hover { color: var(--rust); }
+
+/* ---- Mensajes ---- */
+.error-msg {
+  display: none;
+  background: rgba(192,75,26,.1);
+  border-left: 3px solid #c04b1a;
+  color: #a33a10;
+  font-size: .95rem;
+  padding: .75rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+}
+
+.success-msg {
+  display: none;
+  background: rgba(74,103,65,.1);
+  border-left: 3px solid #4a6741;
+  color: #3a5232;
+  font-size: .95rem;
+  padding: .75rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+}
+
+/* ---- Volver ---- */
+.back-link {
+  position: absolute;
+  bottom: 2rem;
+  left: 2.5rem;
+  font-size: .88rem;
+}
+.back-link a {
+  color: var(--warm-gray);
+  text-decoration: none;
+  letter-spacing: .04em;
+  transition: color .2s;
+}
+.back-link a:hover { color: var(--ink); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  body { flex-direction: column; }
+  .side-panel { width: 100%; min-height: 200px; padding: 2rem; }
+  .side-panel::after { display: none; }
+  .quote, .side-books { display: none; }
+  .login-panel { padding: 2rem 1.5rem 5rem; }
+  .back-link { left: 1.5rem; }
+}

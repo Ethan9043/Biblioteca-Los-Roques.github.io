@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión — Biblioteca Los Roques</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">⬡</text></svg>'>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,400&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+
+  <!-- Panel izquierdo decorativo -->
+  <div class="side-panel">
+    <div class="side-panel__noise"></div>
+    <div class="side-panel__content">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Biblioteca Los Roques</span>
+      </div>
+      <blockquote class="quote">
+        <p>"Una habitación sin libros es como un cuerpo sin alma."</p>
+        <cite>— Marco Tulio Cicerón</cite>
+      </blockquote>
+      <div class="side-books">
+        <div class="book b1"></div>
+        <div class="book b2"></div>
+        <div class="book b3"></div>
+        <div class="book b4"></div>
+        <div class="book b5"></div>
+        <div class="shelf"></div>
+      </div>
+    </div>
+    <p class="side-panel__year">Est. 1923</p>
+  </div>
+
+  <!-- Panel derecho -->
+  <main class="login-panel">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" id="tab-login" onclick="mostrarTab('login')">Iniciar sesión</button>
+      <button class="tab" id="tab-registro" onclick="mostrarTab('registro')">Crear cuenta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="login-box" id="vista-login">
+      <p class="login-label">— Acceso de usuarios</p>
+      <h1 class="login-title">Bienvenido<br/><em>de vuelta.</em></h1>
+      <p class="login-sub">Ingresa tus datos para acceder a tu cuenta.</p>
+
+      <div class="error-msg"   id="login-error"></div>
+      <div class="success-msg" id="login-success"></div>
+
+      <div class="form">
+        <div class="field">
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" type="email" placeholder="tu@correo.es" />
+        </div>
+        <div class="field">
+          <label for="login-pass">Contraseña</label>
+          <input id="login-pass" type="password" placeholder="••••••••" />
+          <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button class="btn-submit" onclick="validarLogin()">Iniciar sesión</button>
+      </div>
+
+      <p class="register">¿No tienes cuenta?
+        <a href="#" onclick="mostrarTab('registro')">Crear cuenta</a>
+      </p>
+    </div>
+
+    <!-- REGISTRO -->
+    <div class="login-box hidden" id="vista-registro">
+      <p class="login-label">— Nuevo usuario</p>
+      <h1 class="login-title">Crear<br/><em>cuenta.</em></h1>
+      <p class="login-sub">Completa los datos para registrarte.</p>
+
+      <div class="error-msg"   id="reg-error"></div>
+      <div class="success-msg" id="reg-success"></div>
+
+      <div class="form">
+        <div class="field">
+          <label for="reg-nombre">Nombre completo</label>
+          <input id="reg-nombre" type="text" placeholder="Ej. María García" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Correo electrónico</label>
+          <input id="reg-email" type="email" placeholder="tu@correo.es" />
+        </div>
+        <div class="field">
+          <label for="reg-pass">Contraseña</label>
+          <input id="reg-pass" type="password" placeholder="Mínimo 4 caracteres" />
+        </div>
+        <div class="field">
+          <label for="reg-pass2">Confirmar contraseña</label>
+          <input id="reg-pass2" type="password" placeholder="Repite tu contraseña" />
+        </div>
+        <button class="btn-submit" onclick="registrar()">Registrarme</button>
+      </div>
+
+      <p class="register">¿Ya tienes cuenta?
+        <a href="#" onclick="mostrarTab('login')">Iniciar sesión</a>
+      </p>
+    </div>
+
+    <p class="back-link"><a href="biblioteca.html">← Volver al inicio</a></p>
+  </main>
+
+</body>
+</html>
